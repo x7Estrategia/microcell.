@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microcell Smartphones - Tecnologia que conecta você ao mundo</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs/lib/anime.iife.min.js"></script>
+    <style>
+        :root {
+            --primary-red: #950004;
+--dark-gray: #2C2C2C;
+            --light-gray: #F5F5F5;
+        }
+        
+        .bg-primary-red {
+            background-color: var(--primary-red);
+        }
+        
+        .bg-dark-gray {
+            background-color: var(--dark-gray);
+        }
+        
+        .bg-light-gray {
+            background-color: var(--light-gray);
+        }
+        
+        .text-primary-red {
+            color: var(--primary-red);
+        }
+        
+        .navbar-shadow {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+        }
+        
+        .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .slide-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .zoom-in {
+            animation: zoomIn 1s ease forwards;
+        }
+        
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .testimonials-container {
+            overflow: hidden;
+        }
+        
+        .testimonial-card {
+            min-width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .gradient-text {
+        background: linear-gradient(45deg, #950004, #C00007);
+-webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navbar Fixa -->
+    <nav id="navbar" class="fixed top-0 w-full bg-white text-black z-50 transition-all duration-300 hovered-element">
+        <div class="container mx-auto px-4 hovered-element">
+<div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <img src="https://i.postimg.cc/HxPKs1VP/Chat-GPT-Image-7-de-out-de-2025-19-27-10.png" alt="Microcell" class="h-16 w-64 object-contain">
+</div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="hover:text-primary-red transition-colors duration-300">Início</a>
+                    <a href="#produtos" class="hover:text-primary-red transition-colors duration-300">Produtos</a>
+                    <a href="#assistencia" class="hover:text-primary-red transition-colors duration-300">Assistência Técnica</a>
+                    <a href="#contato" class="hover:text-primary-red transition-colors duration-300">Contato</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="https://wa.me/5562992591819" target="_blank" class="hover:text-green-500 transition-colors duration-300">
+                        <i data-feather="message-circle" class="w-6 h-6"></i>
+                    </a>
+                    <a href="https://instagram.com/microcellsmartphones" target="_blank" class="hover:text-pink-500 transition-colors duration-300">
+                        <i data-feather="instagram" class="w-6 h-6"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="md:hidden">
+                        <i data-feather="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pb-4">
+            <a href="#inicio" class="block py-2 hover:text-primary-red transition-colors">Início</a>
+            <a href="#produtos" class="block py-2 hover:text-primary-red transition-colors">Produtos</a>
+            <a href="#assistencia" class="block py-2 hover:text-primary-red transition-colors">Assistência Técnica</a>
+            <a href="#contato" class="block py-2 hover:text-primary-red transition-colors">Contato</a>
+        </div>
+    </nav>
+<!-- Hero Section -->
+    <section id="inicio" class="relative h-screen parallax" style="background-image: url('https://i.postimg.cc/85tM2k4w/Chat-GPT-Image-29-de-out-de-2025-13-12-53.png');">
+<div class="hero-overlay absolute inset-0"></div>
+        <div class="relative h-full flex items-center justify-center">
+            <div class="text-center text-white px-4">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in">Conecte-se ao futuro com a Microcell</h1>
+                <p class="text-xl md:text-2xl mb-6 fade-in" style="animation-delay: 0.2s;">As melhores marcas, o melhor atendimento, em um só lugar.</p>
+                <div class="space-x-4 fade-in" style="animation-delay: 0.3s;">
+<a href="#produtos" class="inline-block bg-white text-primary-red px-8 py-3 rounded-full font-semibold hover:bg-yellow-300 hover:text-primary-red transition-all duration-300 transform hover:scale-105">
+                        📱 Ver Produtos
+                    </a>
+                    <a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-green-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-green-600 transition-all duration-300 transform hover:scale-105">
+                        💬 Falar no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Seção de Produtos -->
+    <section id="produtos" class="py-20 bg-gray-50 hovered-element">
+<div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Nossos Produtos</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- iPhone -->
+                <div class="product-card slide-up bg-white rounded-lg shadow-lg overflow-hidden hover-scale active">
+                    <img src="https://citymagazine.b-cdn.net/wp-content/uploads/2025/09/iPhone-17-Pro-Max-2025-02-1400x788.webp" alt="iPhone" class="w-full h-48 object-cover hovered-element">
+<div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">iPhones</h3>
+                        <p class="text-gray-600 mb-4">Modelos 17, 17 Pro, 17 Pro Max, 16, 16 Pro, 16 Pro Max, 15 e diversos outros disponíveis</p>
+                        <p class="text-gray-600 mb-4">Encontre os mais recentes modelos de iPhone, com recursos avançados e design sofisticado. Não importa o que você precisa, temos a versão ideal para você!</p>
+<a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-primary-red text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+                            Saiba Mais →
+                        </a>
+                    </div>
+</div>
+                <!-- Samsung -->
+                <div class="product-card slide-up bg-white rounded-lg shadow-lg overflow-hidden hover-scale active" style="animation-delay: 0.1s;">
+<img src="https://images.samsung.com/br/smartphones/galaxy-s25-ultra/images/galaxy-s25-ultra-features-kv-f.jpg?imbypass=true" alt="Samsung" class="w-full h-48 object-cover hovered-element">
+<div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Samsung</h3>
+                        <p class="text-gray-600 mb-4">S25 Ultra e diversos outros modelos da linha Galaxy disponíveis</p>
+                        <p class="text-gray-600 mb-4">Explore os smartphones Samsung de última geração, como o S25 Ultra e outros modelos da linha Galaxy. Desempenho de ponta, câmeras poderosas e tecnologia inovadora para um celular que acompanha o seu estilo de vida.</p>
+                        <a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-primary-red text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+                            Saiba Mais →
+                        </a>
+                    </div>
+                </div>
+                <!-- Xiaomi -->
+                <div class="product-card slide-up bg-white rounded-lg shadow-lg overflow-hidden hover-scale active" style="animation-delay: 0.1s;">
+                    <img src="https://s.zst.com.br/cms-assets/2023/11/design-celular-xiaomi-14-pro-1-.webp" alt="Xiaomi" class="w-full h-48 object-cover hovered-element">
+<div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Xiaomi's</h3>
+<p class="text-gray-600 mb-4">Temos os melhores Xiaomi's: POCO X7, Note 14, 14C, entre outros vários modelos</p>
+                        <p class="text-gray-600 mb-4">Encontre os melhores smartphones Xiaomi, incluindo o POCO X7 e a linha Note, oferecendo desempenho impressionante, design moderno e preço acessível. Não deixe de conferir as opções!</p>
+                        <a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-primary-red text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+                            Saiba Mais →
+                        </a>
+                    </div>
+                </div>
+                <!-- Tablets -->
+                <div class="product-card slide-up bg-white rounded-lg shadow-lg overflow-hidden hover-scale active" style="animation-delay: 0.3s;">
+<img src="https://macmagazine.com.br/wp-content/uploads/2021/04/apple_ipad-pro-spring21_ipad-pro-magic-keyboard-2up_04202021.jpg" alt="Tablets" class="w-full h-48 object-cover hovered-element">
+<div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Tablets</h3>
+                        <p class="text-gray-600 mb-4">iPad e Redmi - Produtividade e entretenimento em um só lugar</p>
+                        <p class="text-gray-600 mb-4">Aproveite as melhores opções de tablets, desde o iPad até os modelos Redmi. Perfeitos para trabalho, estudo ou diversão, esses dispositivos oferecem excelente desempenho e versatilidade.</p>
+                        <a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-primary-red text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+                            Saiba Mais →
+                        </a>
+                    </div>
+                </div>
+                <!-- Acessórios -->
+                <div class="product-card slide-up bg-white rounded-lg shadow-lg overflow-hidden hover-scale active" style="animation-delay: 0.4s;">
+<img src="https://static.vecteezy.com/ti/fotos-gratis/p2/7483838-carregador-smartphone-branco-no-fundo-preto-smartphone-carregando-dispositivo-eletronico-foto.jpeg" alt="Acessórios" class="w-full h-48 object-cover hovered-element">
+<div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Acessórios</h3>
+                        <p class="text-gray-600 mb-4">Carregadores, Películas Nanotech, capas, fones e muito mais</p>
+                        <p class="text-gray-600 mb-4">Aumente a funcionalidade e o estilo do seu smartphone com nossa linha de acessórios. De capas, películas e carregadores a fones de ouvido de alta qualidade, temos tudo o que você precisa para complementar seu dispositivo.</p>
+<a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-primary-red text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+                            Saiba Mais →
+                        </a>
+                    </div>
+                </div>
+                <!-- Smartwatches -->
+                <div class="product-card slide-up bg-white rounded-lg shadow-lg overflow-hidden hover-scale active" style="animation-delay: 0.5s;">
+                    <img src="https://cloudfront-us-east-1.images.arcpublishing.com/estadao/TD2U3ZM565DWTGFH2MWR4ANC6A.jpg" alt="Smartwatches" class="w-full h-48 object-cover hovered-element">
+<div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Smartwatches</h3>
+                        <p class="text-gray-600 mb-4">Apple Watches, Mi Band e outros</p>
+                        <p class="text-gray-600 mb-4">Fique conectado com os melhores smartwatches do mercado. Desde o Apple Watch, com todas as funcionalidades da Apple, até os modelos Mi Band, perfeitos para acompanhar sua saúde e desempenho no dia a dia.</p>
+                        <a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-primary-red text-white px-4 py-2 rounded hover:bg-red-700 transition-colors">
+                            Saiba Mais →
+                        </a>
+                    </div>
+                </div>
+</div>
+        </div>
+    </section>
+    
+    <!-- Assistência Técnica -->
+    <section id="assistencia" class="py-20 bg-light-gray">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <h2 class="text-4xl font-bold mb-6 text-gray-800">Seu smartphone em boas mãos</h2>
+                <p class="text-lg text-gray-600 mb-8 max-w-3xl mx-auto">
+                    A Microcell oferece conserto rápido e seguro para todas as principais marcas do mercado. 
+                    Trabalhamos com trocas de tela, baterias, atualizações de software e manutenção completa.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <div class="text-center">
+                        <div class="inline-block p-4 bg-primary-red rounded-full mb-4 hover-scale">
+                            <i data-feather="smartphone" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Reparo Especializado</h3>
+                        <p class="text-gray-600">Técnicos certificados para todas as marcas</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="inline-block p-4 bg-primary-red rounded-full mb-4 hover-scale">
+                            <i data-feather="clock" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Agilidade</h3>
+                        <p class="text-gray-600">Serviços rápidos sem perder a qualidade</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="inline-block p-4 bg-primary-red rounded-full mb-4 hover-scale">
+                            <i data-feather="shield" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-2">Garantia</h3>
+                        <p class="text-gray-600">Segurança e confiança em cada reparo</p>
+                    </div>
+                </div>
+                
+                <a href="https://wa.me/5562992591819" target="_blank" class="inline-block bg-primary-red text-white px-8 py-3 rounded-full font-semibold hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                    📅 Agendar pelo WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Sobre Nós -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Sobre Nós – Microcell Smartphones</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-gray-50 rounded-lg shadow-xl p-8 md:p-12 zoom-in">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-6">
+                        A Microcell Smartphones é referência em celulares, acessórios e assistência técnica em Anápolis-GO. Trabalhamos com as principais marcas — Apple, Samsung, Xiaomi e JBL — oferecendo produtos originais, atendimento ágil e suporte pós-venda de confiança.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Nos destacamos por unir tecnologia, preço justo e excelência, garantindo a melhor experiência e cuidado total com o seu smartphone.
+                    </p>
+                    <div class="mt-8 flex justify-center">
+                        <img src="https://i.postimg.cc/Hx4wBwCy/Whats-App-Image-2025-10-07-at-19-33-46.jpg" alt="Microcell Store" class="rounded-lg shadow-lg">
+                    </div>
+</div>
+            </div>
+        </div>
+    </section>
+    <!-- Depoimentos -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">O que nossos clientes dizem</h2>
+            
+            <!-- Elfsight Google Reviews | Untitled Google Reviews -->
+            <script src="https://elfsightcdn.com/platform.js" async></script>
+            <div class="elfsight-app-b7e2b66d-32ef-4a44-ada6-ee6a0081f070" data-elfsight-app-lazy></div>
+        </div>
+    </section>
+<!-- Localização -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Onde nos encontrar</h2>
+            <p class="text-center text-lg text-gray-600 mb-8">Venha conhecer nossa loja física em Anápolis-GO!</p>
+            
+            <div class="max-w-4xl mx-auto rounded-lg overflow-hidden shadow-2xl">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3839.452298019937!2d-48.953307685664!3d-16.327748988734!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDE5JzM5LjkiUyA0OMKwNTcnMTYuOSJX!5e0!3m2!1sen!2sbr!4v1234567890"
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+    <!-- Contato -->
+    <section id="contato" class="py-20 bg-white">
+<div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-12 gradient-text">Fale com a Microcell</h2>
+<div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                <a href="https://wa.me/5562992591819" target="_blank" class="bg-green-500 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-green-600 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2">
+                    <i data-feather="message-circle" class="w-6 h-6"></i>
+                    <span>WhatsApp</span>
+                </a>
+                
+                <a href="https://instagram.com/microcellsmartphones" target="_blank" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-8 py-4 rounded-full font-semibold text-lg hover:from-purple-600 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2">
+                    <i data-feather="instagram" class="w-6 h-6"></i>
+                    <span>Instagram</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Rodapé -->
+    <footer class="text-gray-800 py-8 border-t border-gray-200 relative" style="background-image: url('https://i.postimg.cc/85tM2k4w/Chat-GPT-Image-29-de-out-de-2025-13-12-53.png'); background-size: cover; background-position: center;">
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+        <div class="relative z-10">
+            <div class="container mx-auto px-4 text-center">
+                <div class="mb-6">
+                    <img src="https://i.postimg.cc/HxPKs1VP/Chat-GPT-Image-7-de-out-de-2025-19-27-10.png" alt="Microcell" class="h-40 w-80 object-contain mx-auto">
+                </div>
+                <!-- Navbar no Rodapé -->
+                <nav class="mb-6">
+                    <div class="flex flex-col md:flex-row justify-center items-center space-y-2 md:space-y-0 md:space-x-8">
+                        <a href="#inicio" class="text-white hover:text-primary-red transition-colors duration-300">Início</a>
+                        <a href="#produtos" class="text-white hover:text-primary-red transition-colors duration-300">Produtos</a>
+                        <a href="#assistencia" class="text-white hover:text-primary-red transition-colors duration-300">Assistência Técnica</a>
+                        <a href="#contato" class="text-white hover:text-primary-red transition-colors duration-300">Contato</a>
+                    </div>
+                </nav>
+                
+                <p class="text-white">© 2025 Microcell Smartphones – Todos os direitos reservados.</p>
+                <p class="mt-2 text-white">Site desenvolvido pela X7</p>
+            </div>
+        </div>
+    </footer>
+<script>
+        // Inicializar Feather Icons
+        feather.replace();
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-shadow');
+            } else {
+                navbar.classList.remove('navbar-shadow');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Intersection Observer for slide-up animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.slide-up').forEach(el => {
+            observer.observe(el);
+        });
+// Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.parallax');
+            if (parallax) {
+                const speed = 0.5;
+                parallax.style.transform = `translateY(${scrolled * speed}px)`;
+            }
+        });
+        
+        // Animate elements on page load
+        window.addEventListener('load', function() {
+            anime({
+                targets: '.fade-in',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 1000,
+                easing: 'easeOutQuad',
+                delay: anime.stagger(200)
+            });
+            
+            anime({
+                targets: '.zoom-in',
+                scale: [0.9, 1],
+                opacity: [0, 1],
+                duration: 1000,
+                easing: 'easeOutQuad'
+            });
+        });
+    </script>
+</body>
+</html>
